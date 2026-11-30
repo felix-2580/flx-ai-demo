@@ -1385,13 +1385,13 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
         // Render the assistant's lightweight Markdown safely using DOM nodes.
         // No response text is inserted as raw HTML.
         function renderFormattedResponse(container, rawText) {
-            const source = String(rawText ?? '').replace(/\\r\\n?/g, '\\n');
-            const lines = source.split('\\n');
+            const source = String(rawText ?? '').replace(/\r\n?/g, '\n');
+            const lines = source.split('\n');
             let paragraph = [];
             let list = null;
 
             function inline(parent, value) {
-                const pattern = /\\*\\*(.+?)\\*\\*|__(.+?)__|\\*(?!\\s)(.+?)(?<!\\s)\\*|_(?!\\s)(.+?)(?<!\\s)_|`([^`]+)`/g;
+                const pattern = /\*\*(.+?)\*\*|__(.+?)__|\*(?!\s)(.+?)(?<!\s)\*|_(?!\s)(.+?)(?<!\s)_|`([^`]+)`/g;
                 let last = 0;
                 let match;
                 while ((match = pattern.exec(value)) !== null) {
@@ -1428,7 +1428,7 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
             for (const rawLine of lines) {
                 const line = rawLine.trim();
                 if (!line) { flushParagraph(); closeList(); continue; }
-                const heading = line.match(/^(#{1,3})\\s+(.+)$/);
+                const heading = line.match(/^(#{1,3})\s+(.+)$/);
                 if (heading) {
                     flushParagraph(); closeList();
                     const h = document.createElement('h' + heading[1].length);
@@ -1436,9 +1436,9 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
                     container.appendChild(h);
                     continue;
                 }
-                const bullet = line.match(/^[-*+]\\s+(.+)$/);
+                const bullet = line.match(/^[-*+]\s+(.+)$/);
                 if (bullet) { addListItem(bullet[1], false); continue; }
-                const numbered = line.match(/^\\d+[.)]\\s+(.+)$/);
+                const numbered = line.match(/^\d+[.)]\s+(.+)$/);
                 if (numbered) { addListItem(numbered[1], true); continue; }
                 closeList();
                 paragraph.push(line);
