@@ -585,44 +585,9 @@
             cursor: pointer;
         }
 
-        .voice-controls {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-            margin-top: 10px;
-        }
-
-        .voice-controls button {
-            border: 1px solid #24456f;
-            border-radius: 18px;
-            background: #091a35;
-            color: #a9c7e8;
-            padding: 6px 12px;
-            font-size: 10px;
-            cursor: pointer;
-        }
-
-        .voice-controls button:disabled {
-            opacity: .4;
-            cursor: not-allowed;
-        }
-
         .orb.thinking {
             filter: hue-rotate(25deg);
             animation: flxThinkingPulse 1.25s ease-in-out infinite;
-        }
-
-        .orb.speaking {
-            filter: hue-rotate(145deg);
-            box-shadow: 0 0 28px #20d8ff, 0 0 75px #087affaa, 0 0 115px #087aff55;
-            animation: flxSpeakingPulse 1.05s ease-in-out infinite alternate;
-        }
-
-        /* Animate glow, not transform: transform is also used by the audio meter. */
-        @keyframes flxSpeakingPulse {
-            from { filter: hue-rotate(125deg) brightness(1); }
-            to { filter: hue-rotate(155deg) brightness(1.3); }
         }
 
         @keyframes flxThinkingPulse {
@@ -951,7 +916,7 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
  .bubble{max-width:96%;padding:10px 11px;font-size:12px}.bottom{padding:8px 0 10px}
  .shell{border-radius:19px}input{font-size:12px}.samples-label{font-size:8px;text-align:center}
  .samples{gap:5px}.samples button{padding:6px 8px;font-size:9px}.footer{margin-top:8px;font-size:7px}
- .usage-disclaimer{font-size:7px}.voice-controls{margin-top:7px}
+ .usage-disclaimer{font-size:7px}
 }
 @media(prefers-reduced-motion:reduce){.message{animation:none!important}}
 
@@ -1249,11 +1214,6 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
 
                     <div class="status-label" id="reactorCaption" aria-live="polite">Ready for your command</div>
 
-                    <div class="voice-controls" aria-label="Speech playback controls">
-                        <button type="button" id="replaySpeech" disabled>▶ Play response</button>
-                        <button type="button" id="stopSpeech" disabled>■ Stop</button>
-                    </div>
-
                     <div class="footer">
                         FLX.AI <span>•</span> LOCAL-FIRST EXECUTION <span>•</span> AI WHEN ENABLED
                         <span class="usage-disclaimer">FLX.AI uses free-tier APIs with limited usage quotas. Please use it accordingly.</span>
@@ -1295,150 +1255,13 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
         let analyser = null;
         let frame = null;
 
-        let lastSpokenText = '';
-        let currentAudio = null;
-        let speechObjectUrl = null;
-        let kokoroTTS = null;
-        let kokoroLoadPromise = null;
-        let speechRunId = 0;
-        const replaySpeechButton = document.getElementById('replaySpeech');
-        const stopSpeechButton = document.getElementById('stopSpeech');
-
-        function finishSpeech(runId) {
-            if (runId !== speechRunId) return;
-            if (speechObjectUrl) {
-                URL.revokeObjectURL(speechObjectUrl);
-                speechObjectUrl = null;
-            }
-            currentAudio = null;
-            stopSpeechButton.disabled = true;
-            if (lastCommandOutcome) {
-                const outcome = lastCommandOutcome;
-                lastCommandOutcome = null;
-                setStatus(outcome.text, outcome.state, true);
-            } else setStatus('Ready', 'idle');
-        }
-
-        function stopSpeech() {
-            speechRunId++;
-            if (currentAudio) {
-                currentAudio.pause();
-                currentAudio.src = '';
-                currentAudio = null;
-            }
-            if (speechObjectUrl) {
-                URL.revokeObjectURL(speechObjectUrl);
-                speechObjectUrl = null;
-            }
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-            stopSpeechButton.disabled = true;
-            if (statusText.textContent === 'FLX.AI is responding') setStatus('Ready', 'idle');
-        }
-
-        async function loadKokoro() {
-            if (kokoroTTS) return kokoroTTS;
-            if (!kokoroLoadPromise) {
-                kokoroLoadPromise = (async () => {
-                    const module = await import('https://esm.sh/kokoro-js@1.2.1?bundle');
-                    const KokoroTTS = module.KokoroTTS;
-                    if (!KokoroTTS) throw new Error('Kokoro TTS module could not be loaded');
-
-                    const modelId = 'onnx-community/Kokoro-82M-v1.0-ONNX';
-
-                    // Prefer local GPU acceleration where Chrome exposes WebGPU.
-                    if (navigator.gpu) {
-                        try {
-                            kokoroTTS = await KokoroTTS.from_pretrained(
-                                modelId,
-                                { dtype: 'fp32', device: 'webgpu' }
-                            );
-                            return kokoroTTS;
-                        } catch (gpuError) {
-                            console.warn('Kokoro WebGPU unavailable; switching to WASM:', gpuError);
-                        }
-                    }
-
-                    // CPU/WASM fallback keeps FLX.AI usable without a supported GPU.
-                    kokoroTTS = await KokoroTTS.from_pretrained(
-                        modelId,
-                        { dtype: 'q8', device: 'wasm' }
-                    );
-                    return kokoroTTS;
-                })().catch(error => {
-                    kokoroLoadPromise = null;
-                    throw error;
-                });
-            }
-            return kokoroLoadPromise;
-        }
-
-        function useBrowserSpeech(text, runId) {
-            if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
-                finishSpeech(runId);
-                return;
-            }
-            const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = 'en-US';
-            utterance.rate = 1;
-            utterance.pitch = 1;
-            const voices = window.speechSynthesis.getVoices();
-            const voice = voices.find(item => item.lang.toLowerCase().startsWith('en-us'))
-                || voices.find(item => item.lang.toLowerCase().startsWith('en-in'))
-                || voices.find(item => item.lang.toLowerCase().startsWith('en'));
-            if (voice) utterance.voice = voice;
-            utterance.onend = () => finishSpeech(runId);
-            utterance.onerror = () => finishSpeech(runId);
-            window.speechSynthesis.speak(utterance);
-        }
-
-        async function speakText(value) {
-            const text = String(value || '').trim().slice(0, 3000);
-            if (!text) return;
-
-            stopSpeech();
-            const runId = speechRunId;
-            lastSpokenText = text;
-            replaySpeechButton.disabled = false;
-            stopSpeechButton.disabled = false;
-            setStatus('FLX.AI is responding', 'speaking');
-
-            try {
-                const tts = await loadKokoro();
-                if (runId !== speechRunId) return;
-                const generated = await tts.generate(text, { voice: 'am_michael' });
-                if (runId !== speechRunId) return;
-
-                speechObjectUrl = URL.createObjectURL(generated.toBlob());
-                currentAudio = new Audio(speechObjectUrl);
-                currentAudio.onended = () => finishSpeech(runId);
-                currentAudio.onerror = () => finishSpeech(runId);
-                await currentAudio.play();
-            } catch (error) {
-                if (runId !== speechRunId) return;
-                console.warn('Kokoro TTS unavailable; using browser speech:', error);
-                if (speechObjectUrl) {
-                    URL.revokeObjectURL(speechObjectUrl);
-                    speechObjectUrl = null;
-                }
-                currentAudio = null;
-                useBrowserSpeech(text, runId);
-            }
-        }
-
-        replaySpeechButton.addEventListener('click', () => {
-            if (lastSpokenText) speakText(lastSpokenText);
-        });
-        stopSpeechButton.addEventListener('click', stopSpeech);
-
         let statusResetTimer = null;
         let statusVersion = 0;
-        let lastCommandOutcome = null;
 
         const reactorLabels = {
             idle: 'Ready for your command',
             listening: 'Listening to your voice',
             thinking: 'Processing your request',
-            speaking: 'FLX.AI is responding',
             success: 'Command completed',
             error: 'Something went wrong'
         };
@@ -1522,11 +1345,11 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
             reactorCaption.textContent = reactorLabels[state] || reactorLabels.idle;
 
             // Mutually exclusive states prevent a stale red/speaking class persisting.
-            orb.classList.remove('idle', 'listening', 'thinking', 'speaking', 'success', 'error');
+            orb.classList.remove('idle', 'listening', 'thinking', 'success', 'error');
             orb.classList.add(reactorLabels[state] ? state : 'idle');
 
             const colors = { idle:'#ffbc55', listening:'#b46bff', thinking:'#20d8ff',
-                speaking:'#20d8ff', success:'#35f6a0', error:'#ff5e86' };
+                success:'#35f6a0', error:'#ff5e86' };
             dot.style.background = colors[state] || colors.idle;
 
             if (autoReset) statusResetTimer = setTimeout(() => {
@@ -1698,7 +1521,6 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
                 pendingWeatherCity = false;
             }
 
-            stopSpeech();
             startIntroTransition();
             addMessage('user', command);
             input.value = '';
@@ -1749,8 +1571,6 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
                         pending.remove();
                         const companionError = 'Windows Companion is not connected. Start FLXAI-Companion.exe on this same Windows PC and keep it running.';
                         addMessage('ai', companionError);
-                        lastCommandOutcome = { text: 'Companion not connected', state: 'error' };
-                        speakText(companionError);
                         return;
                     }
                 }
@@ -1761,17 +1581,13 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
                 addMessage('ai', finalReply, null, data && Array.isArray(data.sources) ? data.sources : []);
 
                 if (data && Object.prototype.hasOwnProperty.call(data, 'success')) {
-                    lastCommandOutcome = success
-                        ? { text: 'Command completed', state: 'success' }
-                        : { text: 'Something went wrong', state: 'error' };
-                } else lastCommandOutcome = { text: 'Ready', state: 'idle' };
-                speakText(finalReply);
+                    setStatus(success ? 'Command completed' : 'Something went wrong', success ? 'success' : 'error', true);
+                } else setStatus('Ready', 'idle', true);
             } catch (error) {
                 pending.remove();
                 const connectionError = 'I couldn’t reach the FLX.AI service. Check your internet connection and try again.';
                 addMessage('ai', connectionError);
-                lastCommandOutcome = { text: 'Connection error', state: 'error' };
-                speakText(connectionError);
+                setStatus('Connection error', 'error', true);
             } finally {
                 busy = false;
                 send.disabled = false;
