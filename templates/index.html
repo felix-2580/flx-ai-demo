@@ -901,6 +901,29 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
 }
 @media(prefers-reduced-motion:reduce){.message{animation:none!important}}
 
+
+/* FLX.AI supplied emblem + cleaner command-centre navigation */
+.top .brand{display:flex;align-items:center;gap:11px;font-size:25px;font-weight:850;letter-spacing:.1em;line-height:1.05}
+.brand-logo{display:block;width:48px;height:48px;flex:none;object-fit:cover;border-radius:10px;filter:drop-shadow(0 0 9px #078dff66)}
+.brand-copy{display:flex;flex-direction:column;gap:5px}
+.brand-copy small{display:block;font-size:9px;letter-spacing:.18em;color:#8198c8;font-weight:500}
+.sidebar{background:rgba(8,9,15,.97);border-right:1px solid #292630}
+.sidebar-heading{color:#8c8798;font-size:9px;letter-spacing:.16em;padding:5px 10px 14px}
+.menu-toggle{border:1px solid transparent;border-radius:9px;background:transparent;color:#e8e5ef;padding:12px 11px;font-size:12px;letter-spacing:.015em}
+.menu-toggle:hover,.menu-toggle.active{border-color:#393342;background:#24212b;box-shadow:none}
+.menu-arrow{color:#aaa3b5}
+.commands-panel{margin-top:9px;padding:5px 3px 18px;scrollbar-color:#484252 transparent}
+.command-search-wrap{border:1px solid #37323f;border-radius:9px;background:#1d1a23;color:#c8c1d2;box-shadow:none}
+.command-search-wrap:focus-within{border-color:#5c91c8;box-shadow:0 0 0 2px #398bd51a}
+.command-search-wrap input{background:transparent}
+.command-search-wrap input:focus,.command-search-wrap input:focus-visible{outline:none!important;box-shadow:none!important}
+.command-search-wrap kbd{border-color:#494252;color:#aaa3b5}
+.command-category{margin:0 0 18px;padding:0 0 4px}
+.command-category h3{margin:13px 8px 7px;color:#9690a0;font-size:9px;letter-spacing:.11em;line-height:1.45;font-weight:650}
+.default-command{padding:10px 11px;margin:1px 0;border:1px solid transparent;border-radius:7px;background:transparent;color:#c5bfd0;font-size:11px;line-height:1.35;transition:background .16s ease,color .16s ease,border-color .16s ease}
+.default-command:hover{color:#fff;border-color:transparent;background:#24212b;transform:none}
+@media(max-width:520px){.top .brand{gap:7px;font-size:18px}.brand-logo{width:37px;height:37px;border-radius:8px}.brand-copy small{font-size:7px;letter-spacing:.12em}}
+
     </style>
 </head>
 
@@ -955,8 +978,10 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
         <header class="top">
 
             <div class="brand">
-                <b class="brand-mark" aria-hidden="true">F</b> FLX.AI
-                <small>VOICE-CONTROLLED WINDOWS ASSISTANT</small>
+                <img class="brand-logo" src="{{ url_for('static', filename='flx-logo.webp') }}" alt="FLX.AI logo">
+                <span class="brand-copy">FLX.AI
+                    <small>VOICE-CONTROLLED WINDOWS ASSISTANT</small>
+                </span>
             </div>
 
             <div class="header-actions">
