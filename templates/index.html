@@ -672,56 +672,32 @@
         .chat { flex: 1 1 auto; }
 
 
-        /* FLX.AI opening identity and first-message transition */
+        /* Header branding and microphone reactor */
         .brand {
+            display: block;
             font-family: 'Orbitron', sans-serif;
             font-weight: 800;
             letter-spacing: .10em;
             color: #e8f7ff;
-            text-shadow: 0 0 12px #00bfff66, 0 0 28px #246bff44;
-            z-index: 20;
+            text-shadow: 0 0 12px #00bfff44;
         }
-        .brand b {
-            color: #36dfff;
-            text-shadow: 0 0 14px #00cfff;
+        .brand b.brand-mark {
+            display: inline-grid;
+            place-items: center;
+            width: 28px;
+            height: 28px;
+            margin-right: 8px;
+            border: 1px solid #27dfff99;
+            border-radius: 8px;
+            background: linear-gradient(145deg, #103653, #101a39);
+            color: #66eaff;
+            font-size: 14px;
+            letter-spacing: 0;
+            vertical-align: -2px;
+            text-shadow: 0 0 10px #00cfff99;
+            box-shadow: inset 0 0 12px #00bfff18, 0 0 14px #00bfff18;
         }
         .brand small { font-family: Inter, system-ui, sans-serif; }
-        body.intro-mode .brand {
-            position: fixed;
-            left: 50%;
-            top: 34%;
-            transform: translate(-50%, -50%);
-            font-size: clamp(34px, 5vw, 54px);
-            white-space: nowrap;
-            text-align: center;
-            z-index: 30;
-            transition: none;
-        }
-        body.intro-mode .brand small {
-            margin-top: 10px;
-            font-size: 9px;
-            letter-spacing: .28em;
-        }
-        body.intro-mode #orb {
-            position: fixed;
-            left: 50%;
-            top: 55%;
-            width: clamp(120px, 18vw, 165px);
-            height: auto;
-            z-index: 31;
-            transform: translate(-50%, -50%) scale(1);
-            transition: none;
-        }
-        body.intro-mode #mic { overflow: visible; }
-        body.intro-mode .chat {
-            opacity: 0;
-            pointer-events: none;
-        }
-        .chat { transition: opacity .35s ease; }
-        body:not(.intro-mode) .chat {
-            opacity: 1;
-            pointer-events: auto;
-        }
         #mic .orb { will-change: transform; }
 
         /* ANIMATIONS */
@@ -879,6 +855,11 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
 .command-search-wrap{position:sticky;top:-4px;z-index:2;display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:0 10px;min-height:39px;border:1px solid #28436e;border-radius:9px;background:#08152c;color:#69dfff;box-shadow:0 5px 14px #03091666}
 .command-search-wrap:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px #20d8ff18}
 .command-search-wrap input{width:100%;padding:8px 0;color:#eaf5ff;font-size:11px}
+.command-search-wrap input:focus,
+.command-search-wrap input:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}
 .command-search-wrap input::placeholder{color:#7188b6}
 .command-search-wrap kbd,.empty-state kbd{flex:none;padding:2px 6px;border:1px solid #29436c;border-radius:4px;color:#9ab0d8;font:10px system-ui,sans-serif}
 .command-category[hidden],.default-command[hidden]{display:none!important}
@@ -923,7 +904,7 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
     </style>
 </head>
 
-<body class="intro-mode">
+<body>
 
     <div class="welcome-backdrop" id="welcomeBackdrop" hidden>
         <section class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
@@ -974,7 +955,7 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
         <header class="top">
 
             <div class="brand">
-                <b>✦</b> FLX.AI
+                <b class="brand-mark" aria-hidden="true">F</b> FLX.AI
                 <small>VOICE-CONTROLLED WINDOWS ASSISTANT</small>
             </div>
 
@@ -1270,13 +1251,12 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
             let seen = false;
             try { seen = localStorage.getItem('flxai_welcome_seen') === '1'; } catch (_) {}
             if (force || !seen) welcomeBackdrop.hidden = false;
-            else { welcomeBackdrop.hidden = true; startIntroTransition(); }
+            else { welcomeBackdrop.hidden = true; }
         }
 
         function closeWelcome() {
             welcomeBackdrop.hidden = true;
             try { localStorage.setItem('flxai_welcome_seen', '1'); } catch (_) {}
-            startIntroTransition();
             input.focus();
         }
 
@@ -1469,46 +1449,7 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
         }
 
 
-        /* Move the real logo and reactor into their final UI positions once */
-        let introTransitionStarted = false;
-
-        function animateTravel(element, startRect, endRect, duration) {
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-            const dx = startRect.left - endRect.left;
-            const dy = startRect.top - endRect.top;
-            const sx = startRect.width / Math.max(endRect.width, 1);
-            const sy = startRect.height / Math.max(endRect.height, 1);
-
-            // Individual transform properties preserve the element's own CSS transform.
-            element.animate([
-                { translate: `${dx}px ${dy}px`, scale: `${sx} ${sy}` },
-                { translate: '0px 0px', scale: '1 1' }
-            ], {
-                duration,
-                easing: 'cubic-bezier(.22, 1, .36, 1)',
-                fill: 'none'
-            });
-        }
-
-        function startIntroTransition() {
-            if (introTransitionStarted || !document.body.classList.contains('intro-mode')) return;
-            introTransitionStarted = true;
-
-            const brand = document.querySelector('.brand');
-            const sphere = document.getElementById('orb');
-            const brandStart = brand.getBoundingClientRect();
-            const sphereStart = sphere.getBoundingClientRect();
-
-            document.body.classList.remove('intro-mode');
-
-            const brandEnd = brand.getBoundingClientRect();
-            const sphereEnd = sphere.getBoundingClientRect();
-
-            animateTravel(brand, brandStart, brandEnd, 850);
-            animateTravel(sphere, sphereStart, sphereEnd, 950);
-            chat.style.opacity = '1';
-        }
+        /* Startup layout is static: no logo/reactor travel animation. */
 
         /* COMMAND EXECUTION */
         let pendingWeatherCity = false;
@@ -1521,7 +1462,6 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
                 pendingWeatherCity = false;
             }
 
-            startIntroTransition();
             addMessage('user', command);
             input.value = '';
             busy = true;
