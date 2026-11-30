@@ -894,6 +894,17 @@
 
 /* UX refinement layer — preserves the existing FLX.AI identity */
 :focus-visible{outline:2px solid #48eaff!important;outline-offset:3px}
+/* Keep the text field integrated with the rounded command capsule. */
+.shell input:focus,
+.shell input:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}
+.shell:focus-within {
+    border-color: #48eaff;
+    box-shadow: 0 0 24px #00aaff33, 0 0 0 2px #48eaff18;
+}
+
 button{-webkit-tap-highlight-color:transparent}
 button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
 .status{display:inline-flex;align-items:center;min-height:34px;max-width:min(46vw,310px);line-height:1.35}
