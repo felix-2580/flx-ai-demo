@@ -891,6 +891,58 @@
                 animation-iteration-count: 1 !important;
             }
         }
+
+/* UX refinement layer — preserves the existing FLX.AI identity */
+:focus-visible{outline:2px solid #48eaff!important;outline-offset:3px}
+button{-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
+.status{display:inline-flex;align-items:center;min-height:34px;max-width:min(46vw,310px);line-height:1.35}
+.status #statusText{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{flex:none;box-shadow:0 0 9px currentColor}
+.commands-panel{overscroll-behavior:contain}
+.command-search-wrap{position:sticky;top:-4px;z-index:2;display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:0 10px;min-height:39px;border:1px solid #28436e;border-radius:9px;background:#08152c;color:#69dfff;box-shadow:0 5px 14px #03091666}
+.command-search-wrap:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px #20d8ff18}
+.command-search-wrap input{width:100%;padding:8px 0;color:#eaf5ff;font-size:11px}
+.command-search-wrap input::placeholder{color:#7188b6}
+.command-search-wrap kbd,.empty-state kbd{flex:none;padding:2px 6px;border:1px solid #29436c;border-radius:4px;color:#9ab0d8;font:10px system-ui,sans-serif}
+.command-category[hidden],.default-command[hidden]{display:none!important}
+.empty-state{display:flex;flex:1;min-height:190px;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:28px 18px;text-align:center;color:#91a7cf}
+.empty-state-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid #27618a;border-radius:14px;background:#0b1d3b;color:#48eaff;font-size:21px;box-shadow:0 0 24px #087aff30}
+.empty-state strong{color:#e6f3ff;font-size:15px;font-weight:650}
+.empty-state span{max-width:350px;font-size:11px;line-height:1.6}
+.empty-state small{margin-top:8px;color:#7188b6;font-size:10px}
+.message{width:100%;animation:messageArrive .22s ease-out both}
+.bubble{max-width:min(88%,820px);padding:12px 15px;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.message.ai .bubble{border-top-left-radius:5px}
+.message.user .bubble{border-top-right-radius:5px}
+.shell{transition:border-color .18s ease,box-shadow .18s ease,opacity .18s ease}
+.shell:has(#send:disabled){opacity:.82}
+#mic:hover:not(:disabled){transform:translateY(-1px);border-color:#48eaff;box-shadow:0 0 16px #087aff55}
+.btn.send:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 0 18px #287bff77}
+.samples button:active,.default-command:active,.voice-controls button:active{transform:scale(.97)}
+@keyframes messageArrive{from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}
+@media(max-width:760px){
+ .sidebar{width:205px}.main{width:calc(100% - 205px);margin-left:205px;padding-left:10px;padding-right:10px}
+ .orb-wrap{height:clamp(135px,23vh,205px)}.hero h1{font-size:clamp(20px,4vw,30px)}.hero p{font-size:12px}.bubble{max-width:94%}
+}
+@media(max-width:520px){
+ .top{height:60px;min-height:60px;gap:8px}.brand{font-size:17px;letter-spacing:.05em}.brand small{font-size:7px;letter-spacing:.1em}
+ .status{max-width:42vw;min-height:30px;padding:6px 8px;font-size:9px}.help-button{padding:7px 9px;font-size:10px}
+ .sidebar{top:60px;width:48px;padding:12px 5px}.sidebar-heading,.sidebar-note{display:none}
+ .menu-toggle{justify-content:center;min-height:42px;padding:8px 4px;font-size:0}.menu-toggle span:first-child{font-size:0}
+ .menu-toggle span:first-child:before{content:"☷";font-size:19px}.menu-arrow{display:none}
+ .commands-panel{position:fixed;top:112px;left:8px;width:min(285px,calc(100vw - 16px));max-height:calc(100dvh - 124px);padding:10px;border:1px solid #29436c;border-radius:12px;background:rgba(5,12,30,.98);box-shadow:0 18px 50px #000a;z-index:30}
+ .main{width:calc(100% - 48px);height:calc(100% - 60px);margin-left:48px;padding:6px 7px 0}
+ .orb-wrap{height:clamp(112px,19vh,160px)}.orb{width:clamp(95px,18vh,135px)}
+ .hero h1{font-size:clamp(18px,5vw,24px)}.hero p{font-size:10px}.sub{font-size:9px!important}
+ .modes{margin-top:8px}.mode{padding:7px 12px;font-size:10px}.chat{padding:8px 2px}
+ .bubble{max-width:96%;padding:10px 11px;font-size:12px}.bottom{padding:8px 0 10px}
+ .shell{border-radius:19px}input{font-size:12px}.samples-label{font-size:8px;text-align:center}
+ .samples{gap:5px}.samples button{padding:6px 8px;font-size:9px}.footer{margin-top:8px;font-size:7px}
+ .usage-disclaimer{font-size:7px}.voice-controls{margin-top:7px}
+}
+@media(prefers-reduced-motion:reduce){.message{animation:none!important}}
+
     </style>
 </head>
 
@@ -961,18 +1013,19 @@
 
         <!-- DEFAULT COMMANDS SIDEBAR -->
 
-        <aside class="sidebar">
+        <aside class="sidebar" aria-label="Default commands">
 
             <div class="sidebar-heading">
                 FLX.AI COMMAND CENTRE
             </div>
 
-            <button class="menu-toggle" id="commandsToggle">
+            <button class="menu-toggle" id="commandsToggle" type="button" aria-expanded="false" aria-controls="commandsPanel">
                 <span>☷ &nbsp; DEFAULT COMMANDS</span>
                 <span class="menu-arrow">⌄</span>
             </button>
 
             <div class="commands-panel" id="commandsPanel">
+<label class="command-search-wrap" for="commandSearch"><span aria-hidden="true">⌕</span><input id="commandSearch" type="search" placeholder="Find a command…" autocomplete="off"><kbd>/</kbd></label>
 
                 <!-- SYSTEM CONTROLS -->
 
@@ -1139,7 +1192,7 @@
 
             <!-- EXECUTION LOG -->
 
-            <section class="chat" id="chat" aria-live="polite"></section>
+            <section class="chat" id="chat" aria-live="polite" aria-label="Conversation"><div class="empty-state" id="emptyState"><div class="empty-state-mark">✦</div><strong>What can I help you with?</strong><span>Ask a question, search the web, or control your Windows PC.</span><small>Press <kbd>/</kbd> to focus the command bar.</small></div></section>
 
             <!-- COMMAND BAR -->
 
@@ -1161,11 +1214,12 @@
 
                         <input
                             id="command"
+                            aria-label="Ask FLX.AI a question or give a command"
                             autocomplete="off"
                             placeholder="Ask a question or tell FLX.AI what to do…"
                         >
 
-                        <button class="btn send" id="send" title="Execute command" aria-label="Execute command">
+                        <button class="btn send" id="send" title="Send message (Enter)" aria-label="Execute command">
                             ➤
                         </button>
 
@@ -1217,6 +1271,8 @@
 
         const commandsToggle = document.getElementById('commandsToggle');
         const commandsPanel = document.getElementById('commandsPanel');
+        const commandSearch = document.getElementById('commandSearch');
+        const emptyState = document.getElementById('emptyState');
 
         let busy = false;
         let mode = 'local';
@@ -1406,12 +1462,40 @@
 
             commandsToggle.classList.toggle('active', isOpen);
             commandsToggle.setAttribute('aria-expanded', String(isOpen));
+            if (isOpen && window.matchMedia('(max-width: 520px)').matches) commandSearch.focus();
+        });
+
+        /* COMMAND SEARCH FILTERS THE EXISTING COMMAND LIST */
+        commandSearch.addEventListener('input', () => {
+            const query = commandSearch.value.trim().toLowerCase();
+            commandsPanel.querySelectorAll('.command-category').forEach(category => {
+                const buttons = [...category.querySelectorAll('.default-command')];
+                let visible = 0;
+                buttons.forEach(button => {
+                    const match = !query || (button.textContent + ' ' + button.dataset.command).toLowerCase().includes(query);
+                    button.hidden = !match;
+                    if (match) visible++;
+                });
+                category.hidden = visible === 0;
+            });
+        });
+        commandSearch.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                commandSearch.value = '';
+                commandSearch.dispatchEvent(new Event('input'));
+                commandSearch.blur();
+            }
         });
 
         /* DEFAULT COMMANDS are explicit local actions: never spend Groq tokens. */
 
         document.querySelectorAll('.default-command').forEach(button => {
             button.addEventListener('click', () => {
+                if (window.matchMedia('(max-width: 520px)').matches) {
+                    commandsPanel.classList.remove('open');
+                    commandsToggle.classList.remove('active');
+                    commandsToggle.setAttribute('aria-expanded', 'false');
+                }
                 executeCommand(button.dataset.command, 'local');
             });
         });
@@ -1441,6 +1525,7 @@
         /* EXECUTION LOG */
 
         function addMessage(type, text, url, sources = []) {
+            if (emptyState) emptyState.hidden = true;
             const row = document.createElement('div');
             row.className = 'message ' + type;
 
@@ -1681,6 +1766,20 @@
                 input.focus();
             }
         }
+
+        /* KEYBOARD SHORTCUTS — FOCUS THE COMPOSER */
+        document.addEventListener('keydown', event => {
+            const target = event.target;
+            const typing = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
+            if (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+                event.preventDefault();
+                input.focus();
+            }
+            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+                event.preventDefault();
+                input.focus();
+            }
+        });
 
         /* SEND COMMAND */
 
