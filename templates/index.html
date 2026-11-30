@@ -421,6 +421,18 @@
             justify-content: flex-end;
         }
 
+        .message-content p{margin:0 0 9px}
+        .message-content p:last-child{margin-bottom:0}
+        .message-content strong{font-weight:750;color:#f4f8ff}
+        .message-content em{font-style:italic;color:#d8e8ff}
+        .message-content h1,.message-content h2,.message-content h3{margin:12px 0 7px;color:#f1f7ff;line-height:1.3}
+        .message-content h1{font-size:1.25em}
+        .message-content h2{font-size:1.15em}
+        .message-content h3{font-size:1.08em}
+        .message-content ul,.message-content ol{margin:6px 0 9px;padding-left:22px}
+        .message-content li{margin:3px 0;padding-left:2px}
+        .message-content code{padding:2px 5px;border:1px solid #24476e;border-radius:5px;background:#07162b;color:#73e7ff;font-family:Consolas,monospace;font-size:.94em}
+        .empty-state{gap:10px}
         .bubble {
             white-space: pre-wrap;
             overflow-wrap: anywhere;
@@ -1181,7 +1193,7 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
 
             <!-- EXECUTION LOG -->
 
-            <section class="chat" id="chat" aria-live="polite" aria-label="Conversation"><div class="empty-state" id="emptyState"><div class="empty-state-mark"><img class="empty-state-logo" src="data:image/webp;base64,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" alt="FLX.AI emblem"></div><strong>What can I help you with?</strong><span>Ask a question, search the web, or control your Windows PC.</span><small>Press <kbd>/</kbd> to focus the command bar.</small></div></section>
+            <section class="chat" id="chat" aria-live="polite" aria-label="Conversation"><div class="empty-state" id="emptyState"><strong>What can I help you with?</strong><span>Ask a question, search the web, or control your Windows PC.</span><small>Press <kbd>/</kbd> to focus the command bar.</small></div></section>
 
             <!-- COMMAND BAR -->
 
@@ -1370,6 +1382,70 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
 
         /* EXECUTION LOG */
 
+        // Render the assistant's lightweight Markdown safely using DOM nodes.
+        // No response text is inserted as raw HTML.
+        function renderFormattedResponse(container, rawText) {
+            const source = String(rawText ?? '').replace(/\\r\\n?/g, '\\n');
+            const lines = source.split('\\n');
+            let paragraph = [];
+            let list = null;
+
+            function inline(parent, value) {
+                const pattern = /\\*\\*(.+?)\\*\\*|__(.+?)__|\\*(?!\\s)(.+?)(?<!\\s)\\*|_(?!\\s)(.+?)(?<!\\s)_|`([^`]+)`/g;
+                let last = 0;
+                let match;
+                while ((match = pattern.exec(value)) !== null) {
+                    parent.appendChild(document.createTextNode(value.slice(last, match.index)));
+                    const node = document.createElement(match[1] || match[2] ? 'strong' : (match[5] ? 'code' : 'em'));
+                    node.textContent = match[1] || match[2] || match[3] || match[4] || match[5];
+                    parent.appendChild(node);
+                    last = pattern.lastIndex;
+                }
+                parent.appendChild(document.createTextNode(value.slice(last)));
+            }
+
+            function flushParagraph() {
+                if (!paragraph.length) return;
+                const p = document.createElement('p');
+                inline(p, paragraph.join(' '));
+                container.appendChild(p);
+                paragraph = [];
+            }
+            function closeList() { list = null; }
+            function addListItem(value, ordered) {
+                flushParagraph();
+                const tag = ordered ? 'ol' : 'ul';
+                if (!list || list.tagName.toLowerCase() !== tag) {
+                    closeList();
+                    list = document.createElement(tag);
+                    container.appendChild(list);
+                }
+                const li = document.createElement('li');
+                inline(li, value);
+                list.appendChild(li);
+            }
+
+            for (const rawLine of lines) {
+                const line = rawLine.trim();
+                if (!line) { flushParagraph(); closeList(); continue; }
+                const heading = line.match(/^(#{1,3})\\s+(.+)$/);
+                if (heading) {
+                    flushParagraph(); closeList();
+                    const h = document.createElement('h' + heading[1].length);
+                    inline(h, heading[2]);
+                    container.appendChild(h);
+                    continue;
+                }
+                const bullet = line.match(/^[-*+]\\s+(.+)$/);
+                if (bullet) { addListItem(bullet[1], false); continue; }
+                const numbered = line.match(/^\\d+[.)]\\s+(.+)$/);
+                if (numbered) { addListItem(numbered[1], true); continue; }
+                closeList();
+                paragraph.push(line);
+            }
+            flushParagraph();
+        }
+
         function addMessage(type, text, url, sources = []) {
             if (emptyState) emptyState.hidden = true;
             const row = document.createElement('div');
@@ -1379,7 +1455,8 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
             bubble.className = 'bubble';
 
             const content = document.createElement('div');
-            content.textContent = text;
+            content.className = 'message-content';
+            renderFormattedResponse(content, text);
 
             bubble.appendChild(content);
 
