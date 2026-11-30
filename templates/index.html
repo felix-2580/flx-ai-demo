@@ -906,6 +906,7 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
 .command-search-wrap input::placeholder{color:#7188b6}
 .command-search-wrap kbd,.empty-state kbd{flex:none;padding:2px 6px;border:1px solid #29436c;border-radius:4px;color:#9ab0d8;font:10px system-ui,sans-serif}
 .command-category[hidden],.default-command[hidden]{display:none!important}
+.empty-state[hidden]{display:none!important}
 .empty-state{display:flex;flex:1;min-height:190px;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:28px 18px;text-align:center;color:#91a7cf}
 .empty-state-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid #27618a;border-radius:14px;background:#0b1d3b;color:#48eaff;font-size:21px;box-shadow:0 0 24px #087aff30}
 .empty-state strong{color:#e6f3ff;font-size:15px;font-weight:650}
@@ -1462,7 +1463,7 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
 
             commandsToggle.classList.toggle('active', isOpen);
             commandsToggle.setAttribute('aria-expanded', String(isOpen));
-            if (isOpen && window.matchMedia('(max-width: 520px)').matches) commandSearch.focus();
+            if (isOpen) commandSearch.focus();
         });
 
         /* COMMAND SEARCH FILTERS THE EXISTING COMMAND LIST */
@@ -2027,4 +2028,3 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
 </body>
 
 </html>
-```
