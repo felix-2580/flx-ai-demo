@@ -942,6 +942,217 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
 .default-command:hover{color:#fff;border-color:transparent;background:#24212b;transform:none}
 @media(max-width:520px){.top .brand{gap:7px;font-size:18px}.brand-logo{width:37px;height:37px;border-radius:8px}.brand-copy small{font-size:7px;letter-spacing:.12em}}
 
+    
+        /* FLX.AI visual refinement — layout and styling only */
+        :root{
+            color-scheme:dark;
+            --bg:#0B0D12;
+            --panel:#161B26;
+            --line:rgba(255,255,255,.08);
+            --text:#F1F3F7;
+            --muted:#9299A8;
+            --cyan:#91A8FF;
+            --green:#10B981;
+            --red:#F87171;
+        }
+        html,body{background:#0B0D12}
+        body{
+            background:
+                radial-gradient(ellipse at 58% 48%,rgba(93,108,153,.10),transparent 48%),
+                #0B0D12;
+            color:var(--text);
+            font-family:Inter,"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+            -webkit-font-smoothing:antialiased;
+        }
+        .top{
+            height:64px;min-height:64px;padding:0 28px;
+            background:rgba(11,13,18,.94);
+            border-bottom:1px solid rgba(255,255,255,.08);
+            backdrop-filter:blur(18px);
+        }
+        .top .brand{gap:10px;font-size:22px;letter-spacing:.015em;text-shadow:none}
+        .brand-symbol{
+            display:grid;place-items:center;width:34px;height:34px;flex:none;
+            border:1px solid rgba(255,255,255,.12);border-radius:11px;
+            background:linear-gradient(145deg,#202738,#141923);
+            color:#DCE4FF;font-size:17px;
+        }
+        .brand-copy{font-weight:700;letter-spacing:-.035em}
+        .brand small{margin-top:4px;font-size:8px;letter-spacing:.13em;color:#858D9D}
+        .status{
+            padding:7px 11px;border:1px solid rgba(255,255,255,.09);
+            background:#121720;color:#B7C0CE;font-size:11px;
+        }
+        .dot{background:#10B981;box-shadow:0 0 10px rgba(16,185,129,.4)}
+        .help-button{
+            border:1px solid rgba(255,255,255,.11);border-radius:9px;
+            padding:8px 12px;background:transparent;color:#C4CAD5;
+            transition:background .18s,border-color .18s,color .18s;
+        }
+        .help-button:hover{border-color:rgba(255,255,255,.2);background:#1A202B;color:#fff}
+        .sidebar{
+            top:64px;width:240px;padding:20px 14px;
+            background:#11141C;border-right:1px solid rgba(255,255,255,.08);
+            backdrop-filter:blur(20px);
+        }
+        .sidebar-heading{padding:5px 10px 15px;color:#777F90;font-size:9px;letter-spacing:.15em}
+        .menu-toggle{
+            padding:12px 12px;border:1px solid rgba(255,255,255,.08);
+            border-radius:9px;background:#171C27;color:#D5DAE4;font-size:11px;
+        }
+        .menu-toggle:hover,.menu-toggle.active{
+            border-color:rgba(159,174,218,.28);background:#1C2330;
+            box-shadow:none;
+        }
+        .menu-arrow{color:#8B94A5}
+        .commands-panel{scrollbar-color:#3A4252 transparent}
+        .command-category h3{color:#9BA8C7}
+        .default-command{
+            padding:9px 10px;border-radius:7px;background:transparent;
+            color:#AAB2C1;font-size:11px;
+        }
+        .default-command:hover{
+            border-color:rgba(255,255,255,.07);background:#1A202B;
+            color:#F4F6FA;transform:translateX(2px);
+        }
+        .sidebar-note{border-color:rgba(255,255,255,.08);color:#70798A}
+        .main{
+            width:calc(100% - 240px);height:calc(100% - 64px);
+            margin-left:240px;padding:24px clamp(18px,4vw,56px) 0;
+            justify-content:center;gap:0;
+            background:transparent;
+        }
+        .chat{
+            flex:0 1 auto;width:100%;max-width:900px;min-height:0;height:auto;
+            padding:0 5px;gap:12px;scrollbar-color:#3A4252 transparent;
+        }
+        .chat:has(.message){flex:1 1 auto;min-height:0;padding:16px 5px}
+        .empty-state{
+            flex:0 0 auto;min-height:0;padding:0 12px 26px;
+            gap:11px;color:#A0A8B7;
+        }
+        .empty-state strong{
+            color:#F2F4F8;font-size:clamp(28px,3vw,32px);
+            font-weight:600;letter-spacing:-.02em;line-height:1.2;
+        }
+        .empty-state span{max-width:540px;font-size:14px;line-height:1.6;color:#9AA2B1}
+        .empty-state small{margin-top:2px;color:#7E8798;font-size:11px}
+        .empty-state kbd,.command-search-wrap kbd{
+            padding:3px 8px;border:1px solid rgba(255,255,255,.13);
+            border-bottom-color:rgba(255,255,255,.2);border-radius:6px;
+            background:linear-gradient(#202633,#171C26);color:#E0E5EF;
+            font:11px "JetBrains Mono",ui-monospace,monospace;
+            box-shadow:0 2px 0 rgba(0,0,0,.35);
+        }
+        .bottom{
+            flex:0 0 auto;width:100%;margin:0;padding:0 0 16px;
+            background:transparent;
+        }
+        .composer{width:100%;max-width:760px}
+        .shell{
+            min-height:60px;gap:10px;padding:6px 7px;
+            border:1px solid rgba(255,255,255,.10);border-radius:17px;
+            background:rgba(22,27,38,.96);
+            box-shadow:0 12px 40px rgba(0,0,0,.24),0 0 34px rgba(126,145,202,.07);
+            transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+        }
+        .shell:focus-within{
+            border-color:rgba(174,190,239,.35);
+            background:#181E2A;
+            box-shadow:0 12px 42px rgba(0,0,0,.28),0 0 0 3px rgba(145,168,255,.07),0 0 34px rgba(145,168,255,.09);
+        }
+        input{padding:12px 7px;font-size:14px;color:#F4F5F8}
+        input::placeholder{color:#788193}
+        .btn{
+            width:44px;height:44px;border:1px solid rgba(255,255,255,.10);
+            background:#202735;color:#E4E9F4;transition:transform .18s,background .18s,border-color .18s;
+        }
+        .btn:hover{transform:translateY(-1px);background:#293244;border-color:rgba(255,255,255,.18)}
+        #mic{width:44px;height:44px;background:#202735;border-color:rgba(255,255,255,.10)}
+        #mic .orb{width:23px;height:23px}
+        .btn.send{background:#DCE4F7;border-color:#DCE4F7;color:#171C26}
+        .btn.send:hover{background:#fff;border-color:#fff}
+        .samples-label{
+            margin:17px 4px 9px;color:#737D8F;
+            font-size:9px;letter-spacing:.12em;text-align:center;
+        }
+        .samples{gap:8px}
+        .samples button{
+            min-height:36px;padding:8px 13px;border:1px solid rgba(255,255,255,.09);
+            border-radius:10px;background:#141923;color:#AEB6C5;font-size:11px;
+            transition:transform .18s ease,border-color .18s ease,background .18s ease,color .18s ease,box-shadow .18s ease;
+        }
+        .samples button:hover{
+            transform:translateY(-2px);border-color:rgba(174,190,239,.25);
+            background:#1B2230;color:#F2F4F8;box-shadow:0 7px 18px rgba(0,0,0,.2);
+        }
+        .status-label{
+            display:flex;align-items:center;justify-content:center;gap:8px;
+            margin-top:13px;color:#9BA5B5;font-size:11px;
+        }
+        .status-label:before{
+            content:"";width:7px;height:7px;border-radius:50%;
+            background:#10B981;box-shadow:0 0 0 0 rgba(16,185,129,.35);
+            animation:flxStatusPulse 2s ease-out infinite;
+        }
+        @keyframes flxStatusPulse{
+            0%{box-shadow:0 0 0 0 rgba(16,185,129,.35)}
+            70%{box-shadow:0 0 0 6px rgba(16,185,129,0)}
+            100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}
+        }
+        .footer{
+            margin-top:14px;color:#647084;font-size:9px;
+            letter-spacing:.06em;line-height:1.55;
+        }
+        .usage-disclaimer{margin-top:3px;color:#647084;font-size:9px}
+        .bubble{
+            border-color:rgba(255,255,255,.09);border-radius:13px;
+            background:#171D28;color:#E1E5ED;font-size:13px;
+        }
+        .message.user .bubble{border-color:rgba(145,168,255,.2);background:#202A3B}
+        .message-content strong{color:#F5F6FA}
+        .message-content em{color:#D8DEEA}
+        .sources-toggle,.source-item{border-color:rgba(255,255,255,.10);background:#171D28;color:#CBD3E1}
+        .source-item:hover{border-color:rgba(174,190,239,.25);background:#202735}
+        .command-search-wrap{background:#151A24;border-color:rgba(255,255,255,.09)}
+        .command-search-wrap input{font-size:11px}
+        .main .orb{filter:saturate(.78)}
+        @media(max-width:900px){
+            .top{padding:0 18px}
+            .sidebar{width:220px}
+            .main{width:calc(100% - 220px);margin-left:220px;padding-left:18px;padding-right:18px}
+        }
+        @media(max-width:600px){
+            .top{height:64px;min-height:64px;padding:0 12px}
+            .top .brand{font-size:18px;gap:7px}
+            .brand-symbol{width:30px;height:30px}
+            .brand small{font-size:7px;letter-spacing:.08em}
+            .header-actions{gap:5px}
+            .status{padding:6px 7px;font-size:9px}
+            .help-button{padding:7px 8px;font-size:10px}
+            .sidebar{top:64px;width:190px;padding:14px 9px}
+            .main{width:calc(100% - 190px);height:calc(100% - 64px);margin-left:190px;padding:14px 9px 0}
+            .empty-state{padding:0 5px 20px;gap:9px}
+            .empty-state strong{font-size:25px}
+            .empty-state span{font-size:11px}
+            .empty-state small{font-size:9px}
+            .shell{min-height:54px;padding:5px;gap:4px}
+            #mic{width:39px;height:39px}
+            .btn.send{width:39px;height:39px}
+            input{font-size:11px;padding:10px 3px}
+            .samples{gap:5px}
+            .samples button{min-height:32px;padding:7px 8px;font-size:9px}
+            .samples-label{font-size:8px;letter-spacing:.07em}
+            .footer{font-size:7px}
+            .usage-disclaimer{font-size:7px}
+        }
+        @media(max-height:700px){
+            .main{padding-top:12px}
+            .empty-state{padding-bottom:14px;gap:7px}
+            .bottom{padding-bottom:10px}
+            .footer{margin-top:8px}
+        }
+
     </style>
 </head>
 
