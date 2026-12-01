@@ -4,7 +4,7 @@
 <head>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#050916">
@@ -1228,6 +1228,102 @@ body::after{
 }
 @media(prefers-reduced-motion:reduce){body::before,.main::before{animation:none!important}}
 
+
+/* FLX.AI audited premium interface layer */
+:root{--bg:#090B11;--panel:rgba(20,25,36,.82);--line:rgba(190,204,239,.12);--text:#F3F5FA;--muted:#929BAD;--cyan:#A8B9FF;--green:#19C98A;--red:#F07183}
+html,body{background:#090B11}
+body{font-family:"Plus Jakarta Sans",Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:radial-gradient(ellipse at 58% 44%,rgba(85,103,174,.14),transparent 43%),#090B11;isolation:isolate}
+body:before{content:"";position:fixed;inset:-24%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 22% 32%,rgba(86,75,176,.18),transparent 30%),radial-gradient(ellipse at 76% 25%,rgba(34,128,162,.15),transparent 31%),radial-gradient(ellipse at 65% 76%,rgba(117,61,153,.12),transparent 28%),radial-gradient(ellipse at 30% 82%,rgba(27,132,126,.09),transparent 26%);filter:blur(54px);animation:flxAmbientDrift 30s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.3;background-image:linear-gradient(rgba(178,194,232,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(178,194,232,.025) 1px,transparent 1px);background-size:58px 58px;mask-image:radial-gradient(ellipse at 58% 48%,#000,transparent 80%)}
+.app{isolation:isolate;background:transparent}
+.top{height:68px;min-height:68px;padding:0 clamp(16px,3vw,42px);background:rgba(10,13,20,.76);border-bottom:1px solid rgba(255,255,255,.075);backdrop-filter:blur(24px) saturate(140%)}
+.top .brand{display:flex;align-items:center;gap:12px;font-family:"Plus Jakarta Sans",sans-serif;font-size:23px;font-weight:800;letter-spacing:-.045em;text-shadow:none}
+.brand-logo{display:block;width:42px;height:42px;flex:none;object-fit:contain;border-radius:10px;filter:drop-shadow(0 0 13px rgba(103,142,255,.28))}
+.brand-copy{display:flex;flex-direction:column;gap:4px}
+.brand-copy small{font-family:Inter,sans-serif;font-size:8px;letter-spacing:.16em;color:#8993A7;font-weight:500}
+.status{display:inline-flex;align-items:center;gap:0;min-height:34px;max-width:min(48vw,320px);padding:7px 12px;border:1px solid rgba(255,255,255,.09);border-radius:10px;background:rgba(20,27,37,.8);color:#C1C9D7;font-size:10px;line-height:1.3}
+.status #statusText{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{width:7px;height:7px;flex:none;margin-right:8px;background:#F59E0B;box-shadow:0 0 0 4px rgba(245,158,11,.10),0 0 10px rgba(245,158,11,.35)}
+.help-button{border:1px solid rgba(255,255,255,.10);border-radius:10px;padding:9px 13px;background:rgba(20,27,37,.65);color:#C6CDDA;font-size:11px;transition:background .2s,border-color .2s,transform .2s}
+.help-button:hover{border-color:rgba(174,190,239,.3);background:#202838;color:#fff;transform:translateY(-1px)}
+.sidebar{top:68px;width:238px;padding:21px 14px;background:rgba(14,18,27,.78);border-right:1px solid rgba(255,255,255,.075);backdrop-filter:blur(25px) saturate(135%)}
+.sidebar-heading{padding:5px 10px 15px;color:#7F899B;font-size:9px;letter-spacing:.15em}
+.menu-toggle{padding:12px;border:1px solid rgba(255,255,255,.085);border-radius:10px;background:rgba(26,32,45,.78);color:#D9DFEA;font-size:11px;transition:background .2s,border-color .2s}
+.menu-toggle:hover,.menu-toggle.active{border-color:rgba(166,185,255,.28);background:#202838;box-shadow:0 5px 18px rgba(0,0,0,.15)}
+.menu-arrow{color:#9AA5B8}
+.commands-panel{scrollbar-color:#3B4558 transparent}
+.command-category h3{color:#9DAAC8;font-size:9px;letter-spacing:.12em}
+.default-command{padding:9px 10px;border-radius:8px;background:transparent;color:#B5BDCC;font-size:11px;transition:background .18s,border-color .18s,color .18s,transform .18s}
+.default-command:hover{border-color:rgba(255,255,255,.07);background:#202633;color:#F5F6FA;transform:translateX(2px)}
+.sidebar-note{border-color:rgba(255,255,255,.075);color:#727E91}
+.main{position:relative;isolation:isolate;width:calc(100% - 238px);height:calc(100% - 68px);margin-left:238px;padding:22px clamp(18px,4vw,56px) 0;justify-content:center;gap:0;background:transparent}
+.main:before{content:"";position:absolute;z-index:-1;pointer-events:none;width:min(820px,88%);height:min(580px,78%);left:50%;top:47%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at 50% 48%,rgba(89,111,197,.16),transparent 48%),radial-gradient(ellipse at 43% 58%,rgba(31,151,159,.07),transparent 66%);filter:blur(38px);animation:flxCoreBreathe 10s ease-in-out infinite alternate}
+.chat{flex:0 1 auto;width:100%;max-width:920px;min-height:0;height:auto;padding:0 5px;gap:12px}
+.chat:has(.message){flex:1 1 auto;min-height:0;padding:16px 5px}
+.empty-state{flex:0 0 auto;min-height:0;padding:0 12px 28px;gap:12px;color:#A4ADBD}
+.empty-state strong{color:#F2F4F8;font-size:clamp(27px,3.1vw,35px);font-weight:650;letter-spacing:-.045em;line-height:1.18;text-shadow:0 4px 34px rgba(155,174,255,.14)}
+.empty-state span{max-width:560px;color:#A0A9B8;font-size:14px;line-height:1.65}
+.empty-state small{margin-top:0;color:#7D8799;font-size:11px}
+.empty-state kbd,.command-search-wrap kbd{padding:3px 8px;border:1px solid rgba(255,255,255,.13);border-bottom-color:rgba(255,255,255,.2);border-radius:6px;background:linear-gradient(#242B38,#171D28);color:#DCE2EE;font:10px "JetBrains Mono",monospace;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.bottom{flex:0 0 auto;width:100%;margin:0;padding:0 0 17px;background:transparent}
+.composer{width:100%;max-width:780px}
+.shell{min-height:62px;gap:10px;padding:7px;border:1px solid rgba(185,201,243,.15);border-radius:18px;background:linear-gradient(145deg,rgba(27,34,48,.96),rgba(17,22,33,.97));box-shadow:0 18px 54px rgba(0,0,0,.34),0 0 45px rgba(101,119,210,.12),inset 0 1px rgba(255,255,255,.05);transition:border-color .22s,box-shadow .22s,background .22s}
+.shell:focus-within{border-color:rgba(164,184,255,.43);background:#1A2130;box-shadow:0 18px 58px rgba(0,0,0,.38),0 0 0 3px rgba(145,168,255,.075),0 0 54px rgba(109,128,230,.18),inset 0 1px rgba(255,255,255,.06)}
+.shell input{padding:12px 8px;font-size:13px;color:#F4F5F8}
+.shell input:focus,.shell input:focus-visible{outline:none!important;box-shadow:none!important}
+.shell input::placeholder{color:#818B9D}
+.btn{width:44px;height:44px;border:1px solid rgba(255,255,255,.10);background:#252E40;color:#E6EBF5;transition:transform .18s,background .18s,border-color .18s,box-shadow .18s}
+.btn:hover:not(:disabled){transform:translateY(-1px);background:#303B50;border-color:rgba(255,255,255,.2)}
+#mic{width:44px;height:44px;background:#252E40;border-color:rgba(255,255,255,.1)}
+#mic .orb{width:23px;height:23px}
+.btn.send{background:linear-gradient(145deg,#E6ECFA,#BFCBE6);border-color:#D5DFF2;color:#171D29}
+.btn.send:hover:not(:disabled){background:#fff;border-color:#fff;box-shadow:0 0 22px rgba(173,193,255,.22)}
+.samples-label{margin:17px 4px 9px;color:#818B9D;font-size:9px;letter-spacing:.13em;text-align:center}
+.samples{gap:8px}
+.samples button{min-height:36px;padding:8px 13px;border:1px solid rgba(174,190,230,.12);border-radius:10px;background:linear-gradient(145deg,rgba(28,34,47,.92),rgba(18,23,34,.96));color:#B8C0CF;font-size:11px;box-shadow:inset 0 1px rgba(255,255,255,.025),0 5px 18px rgba(0,0,0,.12);transition:transform .18s,border-color .18s,background .18s,color .18s,box-shadow .18s}
+.samples button:hover{transform:translateY(-2px);border-color:rgba(151,177,255,.34);background:#252E40;color:#F5F6FA;box-shadow:0 8px 24px rgba(0,0,0,.24),0 0 20px rgba(104,132,220,.10)}
+.samples button:active{transform:translateY(0) scale(.98)}
+.status-label{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:13px;color:#A4ADBC;font-size:11px;min-height:16px}
+.status-label:before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:#10B981;box-shadow:0 0 0 0 rgba(16,185,129,.35);animation:flxStatusPulse 2s ease-out infinite}
+.status-label[data-state="listening"]:before{background:#A78BFA;animation:flxStatusPulsePurple 1.35s ease-out infinite}
+.status-label[data-state="thinking"]:before{background:#7AA8FF;animation:flxStatusPulseBlue 1.2s ease-out infinite}
+.status-label[data-state="success"]:before{background:#10B981}
+.status-label[data-state="error"]:before{background:#F07183;animation:none;box-shadow:0 0 9px rgba(240,113,131,.55)}
+.footer{margin-top:14px;color:#788397;font-size:9px;letter-spacing:.06em;line-height:1.55}
+.usage-disclaimer{margin-top:3px;color:#727E91;font-size:9px}
+.bubble{border-color:rgba(255,255,255,.09);border-radius:13px;background:#171D28;color:#E1E5ED;font-size:13px}
+.message.user .bubble{border-color:rgba(145,168,255,.2);background:#202A3B}
+.message-content strong{color:#F5F6FA}
+.message-content em{color:#D8DEEA}
+.sources-toggle,.source-item{border-color:rgba(255,255,255,.10);background:#171D28;color:#CBD3E1}
+.source-item:hover{border-color:rgba(174,190,239,.25);background:#202735}
+.command-search-wrap{background:#151A24;border-color:rgba(255,255,255,.09)}
+.command-search-wrap input{font-size:11px}
+.status[data-connection="connected"]{border-color:rgba(16,185,129,.22)}
+.status[data-connection="offline"]{border-color:rgba(245,158,11,.2)}
+@keyframes flxAmbientDrift{0%{transform:translate3d(-2%,1%,0) rotate(-3deg) scale(1)}50%{transform:translate3d(2%,-1%,0) rotate(2deg) scale(1.06)}100%{transform:translate3d(-1%,2%,0) rotate(-1deg) scale(1.02)}}
+@keyframes flxCoreBreathe{0%{opacity:.5;transform:translate(-50%,-50%) scale(.94)}100%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+@keyframes flxStatusPulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.35)}70%{box-shadow:0 0 0 6px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+@keyframes flxStatusPulsePurple{0%{box-shadow:0 0 0 0 rgba(167,139,250,.38)}70%{box-shadow:0 0 0 7px rgba(167,139,250,0)}100%{box-shadow:0 0 0 0 rgba(167,139,250,0)}}
+@keyframes flxStatusPulseBlue{0%{box-shadow:0 0 0 0 rgba(122,168,255,.38)}70%{box-shadow:0 0 0 7px rgba(122,168,255,0)}100%{box-shadow:0 0 0 0 rgba(122,168,255,0)}}
+@media(max-width:900px){.top{padding:0 16px}.sidebar{width:215px}.main{width:calc(100% - 215px);margin-left:215px;padding-left:16px;padding-right:16px}}
+@media(max-width:600px){
+.top{height:62px;min-height:62px;padding:0 11px;gap:8px}.top .brand{font-size:18px;gap:7px}
+.brand-logo{width:35px;height:35px}.brand-copy small{font-size:7px;letter-spacing:.1em}
+.header-actions{gap:5px}.status{max-width:43vw;padding:6px 7px;font-size:9px}.help-button{padding:7px 8px;font-size:10px}
+.sidebar{top:62px;width:48px;padding:12px 5px}.sidebar-heading,.sidebar-note{display:none}
+.menu-toggle{justify-content:center;min-height:42px;padding:8px 4px;font-size:0}.menu-toggle span:first-child{font-size:0}
+.menu-toggle span:first-child:before{content:"☷";font-size:19px}.menu-arrow{display:none}
+.commands-panel{position:fixed;top:110px;left:8px;width:min(285px,calc(100vw - 16px));max-height:calc(100dvh - 122px);padding:10px;border:1px solid #30394B;border-radius:12px;background:rgba(10,14,22,.98);box-shadow:0 18px 50px #000a;z-index:30}
+.main{width:calc(100% - 48px);height:calc(100% - 62px);margin-left:48px;padding:12px 8px 0}
+.empty-state{padding:0 5px 18px;gap:9px}.empty-state strong{font-size:clamp(20px,5vw,26px)}.empty-state span{font-size:11px}.empty-state small{font-size:9px}
+.shell{min-height:54px;padding:5px;gap:4px;border-radius:16px}#mic{width:39px;height:39px}.btn.send{width:39px;height:39px}
+.shell input{font-size:11px;padding:10px 3px}.samples{gap:5px}.samples button{min-height:32px;padding:7px 8px;font-size:9px}
+.samples-label{font-size:8px;letter-spacing:.07em}.footer{font-size:7px}.usage-disclaimer{font-size:7px}
+}
+@media(max-height:700px){.main{padding-top:10px}.empty-state{padding-bottom:14px;gap:7px}.bottom{padding-bottom:10px}.footer{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){body:before,.main:before,.status-label:before{animation:none!important}}
+
 </style>
 </head>
 
@@ -1282,7 +1378,7 @@ body::after{
         <header class="top">
 
             <div class="brand">
-                <span class="brand-symbol" aria-hidden="true">✦</span>
+                <img class="brand-logo" src="/static/flx-logo.webp" alt="" width="48" height="48">
                 <span class="brand-copy">FLX.AI
                     <small>VOICE-CONTROLLED WINDOWS ASSISTANT</small>
                 </span>
@@ -1650,16 +1746,15 @@ body::after{
             statusVersion++;
             const currentVersion = statusVersion;
             if (statusResetTimer) { clearTimeout(statusResetTimer); statusResetTimer = null; }
-            statusText.textContent = text;
+            // Keep Companion connectivity separate from command/reactor state.
             reactorCaption.textContent = reactorLabels[state] || reactorLabels.idle;
+            reactorCaption.dataset.state = reactorLabels[state] ? state : 'idle';
 
             // Mutually exclusive states prevent a stale red/speaking class persisting.
             orb.classList.remove('idle', 'listening', 'thinking', 'success', 'error');
             orb.classList.add(reactorLabels[state] ? state : 'idle');
 
-            const colors = { idle:'#ffbc55', listening:'#b46bff', thinking:'#20d8ff',
-                success:'#35f6a0', error:'#ff5e86' };
-            dot.style.background = colors[state] || colors.idle;
+            // The header dot exclusively represents Companion connectivity.
 
             if (autoReset) statusResetTimer = setTimeout(() => {
                 if (currentVersion === statusVersion) setStatus('Ready', 'idle');
@@ -1977,7 +2072,10 @@ body::after{
                 const data = await response.json();
 
                 if (response.ok && data.ok) {
-                    setStatus('Companion v' + (data.version || '?') + ' connected', 'idle');
+                    statusText.textContent = 'Companion v' + (data.version || '?') + ' connected';
+                    dot.style.background = '#10B981';
+                    dot.style.boxShadow = '0 0 0 4px rgba(16,185,129,.12), 0 0 12px rgba(16,185,129,.55)';
+                    document.getElementById('status').dataset.connection = 'connected';
                     welcomeCompanionStatus.textContent = 'Windows Companion: connected and ready.';
                     welcomeCompanionStatus.style.borderColor = '#236b55';
                     return;
@@ -1985,7 +2083,10 @@ body::after{
 
             } catch (error) {}
 
-            setStatus('Web ready • companion offline', 'idle');
+            statusText.textContent = 'Companion offline';
+            dot.style.background = '#F59E0B';
+            dot.style.boxShadow = '0 0 0 4px rgba(245,158,11,.12), 0 0 12px rgba(245,158,11,.4)';
+            document.getElementById('status').dataset.connection = 'offline';
             welcomeCompanionStatus.textContent = 'Windows Companion: not connected — start the desktop app for PC controls.';
             welcomeCompanionStatus.style.borderColor = '#765b35';
         }
