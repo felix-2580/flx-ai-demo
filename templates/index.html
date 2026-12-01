@@ -1344,8 +1344,8 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
   100% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); }
 }
 @keyframes flxOrbBreath {
-  0%,100% { transform:scale(1); filter:brightness(1) saturate(1); }
-  50% { transform:scale(1.09); filter:brightness(1.28) saturate(1.18); }
+  0%,100% { scale:1; filter:brightness(1) saturate(1); }
+  50% { scale:1.09; filter:brightness(1.28) saturate(1.18); }
 }
 @keyframes flxOrbSpecular {
   0% { transform:translateX(-145%) rotate(22deg); opacity:0; }
@@ -1368,6 +1368,9 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 .sidebar { animation:flxEnterLeft .68s cubic-bezier(.16,1,.3,1) .08s both; }
 .main { position:relative; isolation:isolate; }
 .chat { animation:flxEnterUp .68s cubic-bezier(.16,1,.3,1) .22s both; }
+.empty-state strong { animation:flxEnterUp .52s cubic-bezier(.16,1,.3,1) .28s both; }
+.empty-state span { animation:flxEnterUp .52s cubic-bezier(.16,1,.3,1) .36s both; }
+.empty-state small { animation:flxEnterUp .52s cubic-bezier(.16,1,.3,1) .43s both; }
 .bottom { position:relative; }
 .bottom::before {
   content:""; position:absolute; z-index:-1; pointer-events:none;
@@ -1433,9 +1436,10 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 /* Keep every entrance and ambient effect still when motion is reduced. */
 @media(prefers-reduced-motion:reduce) {
   .top,.sidebar,.chat,.shell,.samples-label,.samples button,.status-label,.footer,
-  #mic .orb,#mic::before,.bottom::before,.shell::before {
+  #mic .orb,#mic::before,.bottom::before,.shell::before,
+  .empty-state strong,.empty-state span,.empty-state small {
     animation:none!important; transition:none!important;
-    opacity:1!important; filter:none!important; transform:none!important;
+    opacity:1!important; filter:none!important; scale:1!important;
   }
 }
 
