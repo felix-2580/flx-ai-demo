@@ -1324,6 +1324,121 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 @media(max-height:700px){.main{padding-top:10px}.empty-state{padding-bottom:14px;gap:7px}.bottom{padding-bottom:10px}.footer{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){body:before,.main:before,.status-label:before{animation:none!important}}
 
+
+/* FLX.AI entrance choreography + reactor polish */
+@keyframes flxEnterDown {
+  from { opacity:0; transform:translate3d(0,-12px,0); }
+  to { opacity:1; transform:translate3d(0,0,0); }
+}
+@keyframes flxEnterLeft {
+  from { opacity:0; transform:translate3d(-14px,0,0); }
+  to { opacity:1; transform:translate3d(0,0,0); }
+}
+@keyframes flxEnterUp {
+  from { opacity:0; transform:translate3d(0,14px,0); }
+  to { opacity:1; transform:translate3d(0,0,0); }
+}
+@keyframes flxCommandFocus {
+  0% { opacity:0; transform:translate3d(0,18px,0) scale(.975); filter:blur(5px); }
+  70% { opacity:1; filter:blur(0); }
+  100% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); }
+}
+@keyframes flxOrbBreath {
+  0%,100% { transform:scale(1); filter:brightness(1) saturate(1); }
+  50% { transform:scale(1.09); filter:brightness(1.28) saturate(1.18); }
+}
+@keyframes flxOrbSpecular {
+  0% { transform:translateX(-145%) rotate(22deg); opacity:0; }
+  18% { opacity:.7; }
+  62% { opacity:.35; }
+  100% { transform:translateX(145%) rotate(22deg); opacity:0; }
+}
+@keyframes flxBorderSweep {
+  0% { background-position:0% 50%; opacity:.2; }
+  50% { opacity:.85; }
+  100% { background-position:200% 50%; opacity:.2; }
+}
+@keyframes flxAuraBreathe {
+  0%,100% { opacity:.48; transform:scale(.96); }
+  50% { opacity:.82; transform:scale(1.04); }
+}
+
+/* Entrance order: shell chrome, workspace, composer, suggestions, then status. */
+.top { animation:flxEnterDown .62s cubic-bezier(.16,1,.3,1) both; }
+.sidebar { animation:flxEnterLeft .68s cubic-bezier(.16,1,.3,1) .08s both; }
+.main { position:relative; isolation:isolate; }
+.chat { animation:flxEnterUp .68s cubic-bezier(.16,1,.3,1) .22s both; }
+.bottom { position:relative; }
+.bottom::before {
+  content:""; position:absolute; z-index:-1; pointer-events:none;
+  width:min(760px,90%); height:220px; left:50%; top:-42px;
+  transform:translateX(-50%);
+  background:radial-gradient(ellipse at center,rgba(91,116,190,.19),rgba(62,83,151,.07) 42%,transparent 72%);
+  filter:blur(18px); animation:flxAuraBreathe 7s ease-in-out infinite;
+}
+.shell {
+  position:relative; isolation:isolate;
+  border-color:rgba(125,151,224,.35);
+  background:linear-gradient(145deg,rgba(23,29,43,.97),rgba(15,20,31,.98));
+  box-shadow:0 18px 55px rgba(0,0,0,.28),0 0 34px rgba(87,115,190,.12);
+  animation:flxCommandFocus .78s cubic-bezier(.16,1,.3,1) .34s both;
+}
+.shell::before {
+  content:""; position:absolute; inset:-1px; padding:1px; border-radius:inherit;
+  background:linear-gradient(110deg,rgba(110,137,218,.08),rgba(154,180,255,.8),rgba(255,255,255,.08),rgba(116,148,235,.55),rgba(110,137,218,.08));
+  background-size:200% 100%;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude;
+  opacity:.42; pointer-events:none; animation:flxBorderSweep 8s ease-in-out infinite;
+}
+.shell:focus-within::before { opacity:1; animation-duration:2.2s; }
+.shell::after {
+  content:""; position:absolute; inset:-12px; z-index:-1; border-radius:inherit;
+  background:radial-gradient(ellipse at center,rgba(91,133,255,.16),transparent 68%);
+  filter:blur(14px); opacity:.55; pointer-events:none;
+}
+.samples-label { animation:flxEnterUp .5s cubic-bezier(.16,1,.3,1) .48s both; }
+.samples button {
+  position:relative; overflow:hidden;
+  transition:transform .2s cubic-bezier(.16,1,.3,1),border-color .2s,background .2s,color .2s,box-shadow .2s;
+  animation:flxEnterUp .52s cubic-bezier(.16,1,.3,1) both;
+}
+.samples button:nth-child(1){animation-delay:.52s}
+.samples button:nth-child(2){animation-delay:.565s}
+.samples button:nth-child(3){animation-delay:.61s}
+.samples button:nth-child(4){animation-delay:.655s}
+.samples button:nth-child(5){animation-delay:.70s}
+.samples button:hover {
+  transform:translateY(-2px);
+  border-color:rgba(151,173,242,.58);
+  background:#20283a; color:#f5f7ff;
+  box-shadow:0 7px 20px rgba(0,0,0,.18),0 0 16px rgba(116,147,235,.1);
+}
+.status-label { animation:flxEnterUp .5s cubic-bezier(.16,1,.3,1) .82s both; }
+.footer { animation:flxEnterUp .5s cubic-bezier(.16,1,.3,1) .9s both; }
+
+/* The mic reactor gets a gentle idle pulse and a moving glass highlight. */
+#mic { position:relative; isolation:isolate; }
+#mic::before {
+  content:""; position:absolute; inset:2px; z-index:2; border-radius:50%;
+  background:linear-gradient(112deg,transparent 28%,rgba(255,255,255,.48) 48%,rgba(154,221,255,.12) 55%,transparent 72%);
+  transform:translateX(-145%) rotate(22deg); pointer-events:none;
+  animation:flxOrbSpecular 5.8s ease-in-out 1.1s infinite;
+}
+#mic .orb { animation:flxOrbBreath 4.8s ease-in-out infinite; }
+#mic:hover:not(:disabled) .orb { animation-duration:1.8s; }
+#mic.listening .orb { animation:flxOrbBreath .85s ease-in-out infinite; }
+#mic.listening::before { animation-duration:1.1s; }
+
+/* Keep every entrance and ambient effect still when motion is reduced. */
+@media(prefers-reduced-motion:reduce) {
+  .top,.sidebar,.chat,.shell,.samples-label,.samples button,.status-label,.footer,
+  #mic .orb,#mic::before,.bottom::before,.shell::before {
+    animation:none!important; transition:none!important;
+    opacity:1!important; filter:none!important; transform:none!important;
+  }
+}
+
 </style>
 </head>
 
