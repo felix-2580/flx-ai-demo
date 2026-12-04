@@ -922,7 +922,7 @@ button:disabled{opacity:.48;cursor:not-allowed!important;filter:saturate(.55)}
 
 /* FLX.AI supplied emblem + cleaner command-centre navigation */
 .top .brand{display:flex;align-items:center;gap:11px;font-size:25px;font-weight:850;letter-spacing:.1em;line-height:1.05}
-.brand-logo{display:block;width:48px;height:48px;flex:none;object-fit:cover;border-radius:10px;filter:drop-shadow(0 0 9px #078dff66)}
+
 .brand-copy{display:flex;flex-direction:column;gap:5px}
 .brand-copy small{display:block;font-size:9px;letter-spacing:.18em;color:#8198c8;font-weight:500}
 .sidebar{background:rgba(8,9,15,.97);border-right:1px solid #292630}
@@ -1443,7 +1443,55 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
   }
 }
 
+
+/* Brand refresh — rollback snapshot: backup/pre-brand-font-refresh-2026-12 */
+@font-face {
+  font-family:"Rehearsal Curve BRK";
+  src:url("/static/fonts/rehearsal-curve.woff2") format("woff2");
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+}
+.brand-symbol {
+  display:grid; place-items:center; width:42px; height:42px; flex:none;
+  color:#dce8ff; font:700 34px/1 "Orbitron",sans-serif;
+  border:1px solid rgba(130,157,226,.28); border-radius:12px;
+  background:linear-gradient(145deg,rgba(52,70,111,.42),rgba(13,19,34,.82));
+  box-shadow:0 4px 18px rgba(0,0,0,.22);
+}
+.brand-copy {
+  font-family:"Orbitron",Inter,sans-serif;
+  font-size:23px; font-weight:800; letter-spacing:.075em;
+  line-height:1.05; color:#f4f6ff;
+  text-shadow:0 1px 0 rgba(255,255,255,.12);
+}
+.brand-copy small {
+  font-family:Inter,sans-serif; font-size:8px; letter-spacing:.17em;
+  font-weight:500; margin-top:5px;
+}
+.empty-state strong {
+  font-family:"Rehearsal Curve BRK","Plus Jakarta Sans",sans-serif;
+  font-weight:400; letter-spacing:.015em;
+}
+/* Reduce the excess halo around the mic while preserving its live level animation. */
+#mic {
+  box-shadow:0 3px 14px rgba(0,0,0,.24)!important;
+  filter:none!important;
+}
+#mic .orb {
+  box-shadow:inset -8px -10px 20px rgba(3,7,40,.66),
+             inset 4px 5px 14px rgba(180,255,255,.34),
+             0 0 10px rgba(8,122,255,.34)!important;
+}
+#mic::before { opacity:.22; }
+#mic.listening .orb {
+  box-shadow:inset -8px -10px 20px rgba(3,7,40,.66),
+             inset 4px 5px 14px rgba(180,255,255,.34),
+             0 0 13px rgba(8,122,255,.5)!important;
+}
+
 </style>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -1497,7 +1545,7 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
         <header class="top">
 
             <div class="brand">
-                <img class="brand-logo" src="/static/flx-logo.webp" alt="" width="48" height="48">
+                <span class="brand-symbol" aria-hidden="true">✦</span>
                 <span class="brand-copy">FLX.AI
                     <small>VOICE-CONTROLLED WINDOWS ASSISTANT</small>
                 </span>
